@@ -8,6 +8,7 @@ import FieldInput from '../components/FieldInput'
 import ResultPanel from '../components/ResultPanel'
 import ScenarioPicker from '../components/ScenarioPicker'
 import SectionHead from '../components/SectionHead'
+import SubtitlePreview from '../components/SubtitlePreview'
 
 export default function Workbench() {
   const { items, role, runs } = useWorkspace()
@@ -45,6 +46,9 @@ export default function Workbench() {
         {error && <p className="feedback" role="alert">{error}</p>}
       </form>
       {run ? <ResultPanel result={run.result} /> : <section className="panel"><h2>等待演算</h2><p>{meta.method}</p></section>}
+    </div>
+    <div className="subtitle-slot">
+      <SubtitlePreview />
     </div>
   </main>
 }
